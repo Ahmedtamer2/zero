@@ -43,7 +43,6 @@
             <div class="about-content">
                 <div class="about-text">
                     <p>{{ $settings->about_us }}</p>
-                    <p>{{ $settings->about_us }}</p>
                 </div>
 
                 <div class="about-image">
@@ -56,7 +55,7 @@
                     <h3>هل تريد التطوع مع فريق العمل؟</h3>
                     <p>نرحب بانضمامك لفريقنا لنشر الوعي الصحي وتحقيق هدفنا المشترك</p>
                 </div>
-               <a href="{{ $settings->join_team_link }}" target="_blank">انضم للفريق</a>
+                <a href="{{ $settings->join_team_link }}" target="_blank">انضم للفريق</a>
             </div>
         </div>
     </section>
@@ -79,11 +78,11 @@
                     <p>متوفر الآن على متجر جوجل بلاي وآب ستور</p>
 
                     <div class="download-buttons">
-                        <a href="{{ $settings->app_android_link }}" target="_blank">
+                        <a href="{{ $settings->app_android_link }}" class="store-btn" target="_blank" rel="noopener noreferrer">
                             <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg"
                                 alt="Google Play">
                         </a>
-                        <a href="{{ $settings->app_ios_link }}" target="_blank">
+                        <a href="{{ $settings->app_ios_link }}" target="_blank" rel="noopener noreferrer">
                             <img src="https://upload.wikimedia.org/wikipedia/commons/3/3c/Download_on_the_App_Store_Badge.svg"
                                 alt="App Store">
                         </a>
@@ -91,8 +90,8 @@
                 </div>
 
                 <div class="app-preview">
-                    <img src="{{ asset('assets/image1.webp') }}" alt="تطبيق زيرو تسوس">
-                    <img src="{{ asset('assets/image2.webp') }}" alt="تطبيق زيرو تسوس">
+                    <img src=" {{ asset('storage/' . $settings->app_android_image) }}" alt="تطبيق زيرو تسوس">
+                    <img src="{{ asset('storage/' . $settings->app_ios_image) }}" alt="تطبيق زيرو تسوس">
                 </div>
             </div>
         </div>

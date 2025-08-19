@@ -1,5 +1,5 @@
 <header>
-    <nav class="navbar">
+    <nav class="navbar" >
       <div class="container">
         <div class="logo">
           <img src="{{ asset('assets/logo-web.jpeg') }}" alt="تطبيق زيرو تسوس" class="logo-image">

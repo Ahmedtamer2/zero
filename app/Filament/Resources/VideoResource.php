@@ -29,19 +29,23 @@ class VideoResource extends Resource
     protected static ?string $model = Video::class;
     protected static ?string $navigationGroup = 'System Managmet';
     protected static ?string $navigationIcon = 'heroicon-o-video-camera';
-
+    public static function getNavigationBadge(): ?string
+    {
+        return static::getModel()::count();
+    }
     public static function form(Form $form): Form
     {
         return $form->schema([
-            TextInput::make('title')->label('عنوان الفيديو')->required(),
-            Textarea::make('description')->label('الوصف'),
-            TextInput::make('youtube_link')->label('رابط اليوتيوب')->required(),
+            TextInput::make('title')->label('عنوان الفيديو')->required()->maxLength(255),
+            Textarea::make('description')->label('الوصف')->required(),
+            TextInput::make('youtube_link')->label('رابط اليوتيوب')->required()->maxLength(255),
             FileUpload::make('thumbnail')
                 ->label('صورة الفيديو')
                 ->image()
                 ->disk('public')
                 ->directory('videos')
                 ->visibility('public')
+                ->required()
         ]);
     }
 

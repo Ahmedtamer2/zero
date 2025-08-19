@@ -11,5 +11,6 @@ class Video extends Model
         'description',
         'youtube_link',
         'thumbnail',
+        'views_count'
     ];
 }
